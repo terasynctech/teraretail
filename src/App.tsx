@@ -1,4 +1,4 @@
-﻿import {
+import {
   LayoutDashboard,
   ShoppingCart,
   Package,
@@ -530,12 +530,11 @@ const [category, setCategory] = useState("All");
               <div className="pos-cart-item" key={item.id}>
                 <div>
                   <strong>{item.name}</strong>
-                  <small>Rs. {item.price.toFixed(2)} ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â {item.qty}</small>
+                <small>Rs. {item.price.toFixed(2)} × {item.qty}</small>
                 </div>
 
                 <div className="pos-quantity">
-                  <button onClick={() => changeQuantity(item.id, -1)}>ÃƒÆ’Ã‚Â¢Ãƒâ€¹Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢</button>
-                  <span>{item.qty}</span>
+              <button onClick={() => changeQuantity(item.id, -1)}>−</button>
                   <button onClick={() => changeQuantity(item.id, 1)}>+</button>
                 </div>
               </div>
@@ -1454,7 +1453,7 @@ const [search, setSearch] = useState("");
                       <td>{product.stock}</td>
                       <td>
                         {uploadedImages[product.sku.toLowerCase()] || product.image
-                          ? "ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ Matched"
+                          ? "✓ Matched"
                           : "-"}
                       </td>
                     </tr>
@@ -1557,7 +1556,8 @@ function Dashboard({ onNavigate, products }: {
             <p>Your store's featured products</p>
           </div>
           <button onClick={() => onNavigate("Products")}>
-            View all products ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢
+           View all products →
+           
           </button>
         </div>
 
