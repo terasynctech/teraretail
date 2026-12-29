@@ -4698,3 +4698,6 @@ label {
   font-size: 14px;
 }
 
+
+
+.auth-signout{border:1px solid #e1e7f0;background:#fff;color:#53647d;border-radius:8px;padding:9px 12px;font-size:10px;font-weight:700;white-space:nowrap}.auth-signout:hover{background:#f3f6fb;color:#245da8}

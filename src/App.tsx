@@ -1,4 +1,4 @@
-import {
+﻿import {
   LayoutDashboard,
   ShoppingCart,
   Package,
@@ -14,7 +14,7 @@ import {
 import { useEffect } from "react";
 
 import { useState, type Dispatch, type SetStateAction } from "react";
-import { readStorage, writeStorage } from "./services/storage";
+import { readStorage, writeStorage, setStorageScope } from "./services/storage";
 import ExpensesPage from "./ExpensesPage";
 import "./App.css";
 
@@ -3486,7 +3486,15 @@ function CustomersPage({
   );
 }
 
-function App() {
+function App({ onSignOut, businessName, storeName, userRole, userEmail, businessId }: {
+  onSignOut: () => void;
+  businessName: string;
+  storeName: string;
+  userRole: string;
+  userEmail: string;
+  businessId: string;
+}) {
+  setStorageScope(businessId);
   const [activePage, setActivePage] = useState("Dashboard");
 
   const [products, setProducts] = useState<Product[]>(() => {
@@ -3512,7 +3520,7 @@ function App() {
     writeStorage("teraretail_products", products);
   }, [products]);
   useEffect(() => {
-    const migrationKey = "teraretail_rewards_migration_v1";
+   const migrationKey = `teraretail:business:${businessId}:teraretail_rewards_migration_v1`;
 
     if (localStorage.getItem(migrationKey) === "done") return;
 
@@ -3623,8 +3631,8 @@ function App() {
         <div className="store-selector">
           <div className="store-icon">Store</div>
           <div>
-            <strong>My Retail Store</strong>
-            <small>Store Owner</small>
+            <strong>{storeName}</strong>
+            <small>{businessName}</small>
           </div>
         </div>
 
@@ -3677,12 +3685,13 @@ function App() {
               Notifications
             </button>
             <div className="profile">
-              <div className="avatar">GH</div>
+              <div className="avatar">{(userEmail || "TR").slice(0, 2).toUpperCase()}</div>
               <div>
-                <strong>Store Owner</strong>
-                <small>Administrator</small>
+                <strong>{userEmail || "User"}</strong>
+                <small>{userRole}</small>
               </div>
             </div>
+            <button className="auth-signout" onClick={onSignOut} title="Sign out">Sign out</button>
           </div>
         </header>
 
