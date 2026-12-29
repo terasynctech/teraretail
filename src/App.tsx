@@ -1,4 +1,4 @@
-﻿import {
+import {
   LayoutDashboard,
   ShoppingCart,
   Package,
@@ -897,7 +897,7 @@ function SalesHistory() {
             <div className="receipt-header">
               <img
                 className="receipt-logo"
-                src="/teraretail-logo.svg"
+                src={`${import.meta.env.BASE_URL}teraretail-logo.svg`}
                 alt="TeraRetail logo"
               />
               <h2>TeraRetail</h2>
@@ -3621,7 +3621,7 @@ function App({ onSignOut, businessName, storeName, userRole, userEmail, business
     <div className="app-shell">
       <aside className="sidebar">
         <div className="brand">
-          <img className="brand-logo-image" src="/teraretail-logo.svg" alt="TeraRetail logo" />
+          <img className="brand-logo-image" src={`${import.meta.env.BASE_URL}teraretail-logo.svg`} alt="TeraRetail logo" />
           <div>
             <h2>TeraRetail</h2>
             <span>BY TERASYNCTECH</span>

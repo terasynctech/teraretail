@@ -4701,3 +4701,110 @@ label {
 
 
 .auth-signout{border:1px solid #e1e7f0;background:#fff;color:#53647d;border-radius:8px;padding:9px 12px;font-size:10px;font-weight:700;white-space:nowrap}.auth-signout:hover{background:#f3f6fb;color:#245da8}
+
+/* TeraRetail mobile workspace repair */
+@media screen and (max-width: 700px) {
+  .app-shell {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: hidden;
+  }
+
+  .sidebar {
+    position: relative !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 12px !important;
+    box-sizing: border-box;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .brand-logo-image {
+    width: 42px !important;
+    height: 42px !important;
+    max-width: 42px !important;
+    min-width: 42px !important;
+    object-fit: contain;
+  }
+
+  .store-selector {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 10px 0;
+  }
+
+  .sidebar nav {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 8px;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 5px 0 10px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .sidebar nav .nav-item {
+    flex: 0 0 auto;
+    width: auto !important;
+    min-width: max-content;
+    white-space: nowrap;
+    padding: 11px 13px;
+    transform: none !important;
+  }
+
+  .sidebar-bottom {
+    display: none !important;
+  }
+
+  .main-area {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    flex: 1 1 auto;
+    box-sizing: border-box;
+  }
+
+  .topbar {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .page-content {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 14px !important;
+  }
+
+  .dashboard-grid,
+  .bottom-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+@media screen and (max-width: 400px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .brand h2 {
+    font-size: 19px;
+  }
+}
