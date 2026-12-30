@@ -1,4 +1,4 @@
-﻿
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 * {
@@ -4899,5 +4899,37 @@ label {
     align-items: center;
     flex-wrap: wrap;
     gap: 10px;
+  }
+}
+/* TeraRetail mobile drawer navigation */
+@media screen and (max-width: 700px) {
+  .sidebar .navigation {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    visibility: visible !important;
+    width: 100% !important;
+  }
+
+  .sidebar .navigation .nav-item,
+  .sidebar .navigation .nav-item:not(.active) {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 44px !important;
+    font-size: 14px !important;
+    justify-content: flex-start !important;
+    padding: 11px 14px !important;
+  }
+
+  .sidebar .navigation .nav-item > span:nth-child(2) {
+    display: inline !important;
+    visibility: visible !important;
+  }
+
+  .sidebar .navigation .nav-item.active {
+    color: white !important;
   }
 }
