@@ -3496,6 +3496,7 @@ function App({ onSignOut, businessName, storeName, userRole, userEmail, business
 }) {
   setStorageScope(businessId);
   const [activePage, setActivePage] = useState("Dashboard");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const [products, setProducts] = useState<Product[]>(() => {
     try {
@@ -3619,7 +3620,8 @@ function App({ onSignOut, businessName, storeName, userRole, userEmail, business
 
   return (
     <div className="app-shell">
-      <aside className="sidebar">
+      {mobileMenuOpen && <button type="button" className="mobile-menu-overlay" aria-label="Close menu" onClick={() => setMobileMenuOpen(false)} />}
+      <aside className={`sidebar ${mobileMenuOpen ? "mobile-open" : ""}`}>
         <div className="brand">
           <img className="brand-logo-image" src={`${import.meta.env.BASE_URL}teraretail-logo.svg`} alt="TeraRetail logo" />
           <div>
@@ -3643,7 +3645,7 @@ function App({ onSignOut, businessName, storeName, userRole, userEmail, business
   <button
     key={label}
     className={`nav-item ${activePage === label ? "active" : ""}`}
-    onClick={() => setActivePage(label)}
+    onClick={() => { setActivePage(label); setMobileMenuOpen(false); }}
   >
     <span className="nav-icon">
       <Icon size={19} strokeWidth={1.8} />
@@ -3672,6 +3674,7 @@ function App({ onSignOut, businessName, storeName, userRole, userEmail, business
 
       <main className="main-area">
         <header className="topbar">
+          <button type="button" className="mobile-menu-button" aria-label="Open menu" onClick={() => setMobileMenuOpen(true)}>☰</button>
           <div>
             <div className="breadcrumb">Workspace / {activePage}</div>
             <h1>{activePage}</h1>
