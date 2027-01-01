@@ -3486,15 +3486,17 @@ function CustomersPage({
   );
 }
 
-function App({ onSignOut, businessName, storeName, userRole, userEmail, businessId }: {
+function App({ onSignOut, businessName, storeName, userRole, userEmail, businessId, storeId }: {
   onSignOut: () => void;
   businessName: string;
   storeName: string;
   userRole: string;
   userEmail: string;
   businessId: string;
+  storeId: string;
 }) {
   setStorageScope(businessId);
+  void storeId;
   const [activePage, setActivePage] = useState("Dashboard");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 

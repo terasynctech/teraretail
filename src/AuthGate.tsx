@@ -6,7 +6,7 @@ import { supabase } from "./supabaseClient";
 import App from "./App";
 import "./AuthGate.css";
 
-type Workspace = { id: string; name: string; role: string; storeName: string };
+type Workspace = { id: string; storeId: string; name: string; role: string; storeName: string };
 
 export default function AuthGate() {
   const [session, setSession] = useState<Session | null>(null);
@@ -83,6 +83,7 @@ export default function AuthGate() {
           id: business.id,
           name: business.business_name || business.name || "My Business",
           role: membership?.role || "Member",
+          storeId: store?.id || "",
           storeName: store?.store_name || store?.name || "Main Store",
         };
       });
@@ -156,6 +157,7 @@ export default function AuthGate() {
   key={activeWorkspace.id}
   onSignOut={handleSignOut}
   businessId={activeWorkspace.id}
+  storeId={activeWorkspace.storeId}
   businessName={activeWorkspace.name}
   storeName={activeWorkspace.storeName}
   userRole={activeWorkspace.role}
